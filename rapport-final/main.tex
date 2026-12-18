@@ -1,0 +1,287 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage{mathptmx}
+
+\usepackage[a4paper,text={160mm,220mm},centering]{geometry}
+
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+
+\hypersetup{colorlinks=true, urlcolor=cyan}
+
+\begin{document}
+\sloppy\hbadness=9999
+
+\thispagestyle{empty}
+
+\unitlength=1mm
+\begin{picture}(140,30)
+\put(-10,30){\includegraphics[height=12mm]{../images/TIS-logo.png}}
+\put(-10,11){\includegraphics[height=22mm]{../images/adacore.png}}
+\put(-6,0){\includegraphics[height=12mm]{../images/logo_ocamlpro.png}}
+\put(125,30){%
+  \includegraphics[height=10mm]{../images/Universite_Paris_Saclay_logo.png}}
+\put(127,12){\includegraphics[height=16mm]{../images/cnrs.png}}
+\put(123,0){\includegraphics[height=12mm]{../images/logo-inria-reduced.png}}
+\end{picture}
+
+\vfill
+
+\begin{center}
+{  \Huge\bfseries
+  Projet Décysif --- Rapport final }
+
+\bigskip
+
+{ \LARGE\bfseries Diagnostic de Cyber-Sécurité Formel (DéCySiF) }
+
+\bigskip
+
+\large Décembre 2026
+
+\vfill
+
+\large
+Rapport final du partenaire \textbf{OCamlPro}
+
+\end{center}
+
+\vfill
+
+\noindent\begin{picture}(140,30)
+\put(0,0){\includegraphics[width=0.3\textwidth]{../images/Logo_Bpifrance.png}}
+\put(70,0){%
+  \includegraphics[width=0.3\textwidth]{../images/LOGO_RIDF_2019_COULEUR.png}}
+\put(145,0){%
+  \includegraphics[width=0.1\textwidth]%
+    {../images/Logo-France-2030-rouge-bleu.png}}
+\end{picture}
+
+\noindent Le projet Décysif est financé par la Région Île-de-France et par le
+Gouvernement Français dans le cadre du Plan France 2030
+
+\clearpage
+
+\tableofcontents
+\clearpage
+
+%=====================================================================
+\section{Fiche d'identification}
+
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+Projet & \textbf{DéCySiF} --- \emph{Diagnostic de Cyber-Sécurité Formel} \\
+\hline
+Appel à projets & I-Demo régionalisé (PIA4), Bpifrance + Région Île-de-France, édition 2022 \\
+\hline
+Demande d'aide & n\textsuperscript{o} DC/04060047, déposée le 25/10/2022 \\
+\hline
+Contrat & Contrat d'aide en subvention n\textsuperscript{o} DOS0221365/00 \& DOS0221266/00 \\
+\hline
+Durée & 48 mois : du 01/11/2022 au 01/11/2026 \\
+\hline
+Partenaires & TrustInSoft (chef de file), AdaCore, Inria (équipe Toccata/LMF), OCamlPro \\
+\hline
+Bénéficiaire (ce rapport) & OCamlPro \\
+\hline
+Assiette des dépenses OCP & 820\,440~\texteuro \\
+\hline
+Aide OCP & 492\,264~\texteuro{} (60\,\% de l'assiette) \\
+\hline
+Versement initial reçu & 295\,358~\texteuro \\
+\hline
+Solde demandé à la clôture & 196\,906~\texteuro \\
+\hline
+\end{tabularx}
+
+%=====================================================================
+\section{Rappel du projet et des objectifs}
+
+Le projet DéCySiF visait à proposer des outils et services de diagnostic de
+cyber-sécurité pour les logiciels critiques, fondés sur l'analyse formelle :
+rendre un diagnostic fiable d'immunité contre les attaques courantes et,
+en cas de vulnérabilité, fournir les entrées menant à une attaque.
+
+Le programme de travail était organisé en cinq lots :
+\begin{itemize}
+\item \textbf{Lot 1} : génération d'exploits (contre-exemples) ;
+\item \textbf{Lot 2} : capacités d'analyse automatique (amélioration des
+  prouveurs, notamment Alt-Ergo) ;
+\item \textbf{Lot 3} : support spécifique des pointeurs (0 h.m pour OCP) ;
+\item \textbf{Lot 4} : industrialisation de l'outil Creusot d'analyse
+  formelle de Rust, incluant une étude de cas industriel (tâche L4.4) ;
+\item \textbf{Lot 5} : dissémination des résultats.
+\end{itemize}
+
+Budget OCP prévu par lot : lot 1 = 30 h.m, lot 2 = 24 h.m, lot 3 = 0 h.m,
+lot 4 = 24 h.m, lot 5 = 12 h.m, soit 90 h.m (1\,890 h.j, dont 945 h.j aidés).
+
+%=====================================================================
+\section{Déroulement et gouvernance}
+
+\begin{itemize}
+\item Kick-off du projet le 19 décembre 2023 chez TrustInSoft (Paris 14\textsuperscript{e}).
+\item COPILs réguliers (2024--2026) réunissant les partenaires ; comptes
+  rendus archivés dans le dossier projet.
+\item Groupes de travail (GT) Rust/Creusot organisés en 2025--2026 pour
+  faire avancer le lot 4 (vérification de la \emph{crate} IndexMap).
+\item Coordination OCP : Julien Blond (chef de projet), Pauline Lam (suivi
+  administratif et financier).
+\end{itemize}
+
+\textbf{Difficulté de gouvernance constatée} : le chef de file (TrustInSoft)
+a été peu présent après la première année du projet. Chaque partenaire
+disposant toutefois de sa propre convention avec Bpifrance, la clôture
+financière côté OCamlPro peut être menée indépendamment.
+
+%=====================================================================
+\section{Travaux réalisés par lot}
+
+\subsection{Lot 1 --- Génération d'exploits (L1.1)}
+
+Constitution d'une base de fichiers d'entrée représentatifs des difficultés
+de génération d'exploits (contre-exemples) pour les prouveurs Alt-Ergo,
+cvc5, CVC4 et Z3, à partir de programmes WhyML. Livrable \textbf{L1.1}
+(livré en juillet 2024), avec bancs de tests et statistiques comparatives
+(Alt-Ergo vs CVC4) déposés dans le dépôt \texttt{benchmarks}.
+
+\subsection{Lot 2 --- Analyse automatique (L2.1)}
+
+Constitution d'une base de benchmarks pour la preuve automatique
+(livrable \textbf{L2.1}, juillet 2024). Améliorations apportées à
+\textbf{Alt-Ergo} et imputées sur le budget Décysif : support des
+bitvecteurs, production et vérification de modèles complets (dont
+vérification par Dolmen dans le CI), optimisation (\texttt{OptimAE}),
+support de \texttt{Dolmen} (MaxSMT), option \texttt{--optimize}, modèles
+pour les ADT, amélioration du raisonnement bitvecteurs. Ces travaux ont
+conduit à la release \textbf{Alt-Ergo 2.6}.
+
+Temps éligible déclaré (nov. 2023) : 190 jours sur Alt-Ergo, 2,5 jours sur
+Rust-MLS.
+
+\subsection{Lot 3 --- Support des pointeurs}
+
+Aucune ressource OCP prévue sur ce lot (0 h.m).
+
+\subsection{Lot 4 --- Industrialisation de Creusot (L4.1, L4.4)}
+
+\begin{itemize}
+\item Étude de cas industriel : application de Creusot à la bibliothèque
+  Rust \emph{IndexMap} (branche \texttt{verified-3} du dépôt
+  \texttt{indexmap\_creusot}, sur la base d'IndexMap 2.14.2 avec Hashbrown
+  v0.17.0 axiomatisé). Résultat : 807 fichiers d'obligations de preuve,
+  2\,928 goals dont 2\,769 démontrés automatiquement ($\approx$ 95\,\%),
+  197 fonctions admises (\texttt{\#[trusted]}). Livrable \textbf{L4.4}
+  (décembre 2026, voir dépôt \texttt{Decysif/livrables}).
+\item Contributions amont à Creusot : dépôts \texttt{indexmap\_creusot} et
+  \texttt{hashbrown\_creusot} (axiomatisation), branche \texttt{patched} de
+  Creusot (spécifications de \texttt{rotate\_left}/\texttt{rotate\_right},
+  etc.), PRs mergées dans Creusot (indexmap, hashbrown).
+\item Environnement reproductible basé sur Nix (flake pointant sur le dépôt
+  Creusot local), prouveurs Alt-Ergo, Z3, cvc5, cvc4.
+\end{itemize}
+
+\textbf{Écart constaté} : le livrable L4.4 a été livré en décembre 2026, soit
+environ 6 semaines après la date de fin du projet (01/11/2026), en raison de
+la poursuite des réunions entre partenaires alimentant ce livrable jusqu'au
+dernier moment. Cet écart est sans conséquence sur la clôture, le rapport
+final étant déposé dans la fenêtre de clôture.
+
+\subsection{Lot 5 --- Dissémination}
+
+\begin{itemize}
+\item Site web du projet (sections partenaires, logiciels, blog) avec
+  article du kick-off (19/12/2023) et relais des publications Alt-Ergo.
+\item Présentations lors des journées Décysif et des GT Rust/Creusot.
+\item Événement de dissémination (type « showroom »/péniche) préparé avec
+  liste d'invités industriels priorisés ; \textbf{non réalisé avant la fin
+  du projet} (reporté à 2026Q1 puis non tenu), aucune dépense éligible
+  engagée sur ce poste.
+\end{itemize}
+
+%=====================================================================
+\section{Moyens humains mobilisés (OCP)}
+
+\begin{itemize}
+\item Pierre Villemot : ingénieur de recherche, vérification formelle de
+  code Rust avec Creusot (lot 4, tâche L4.4) ;
+\item Basile Clément : développement Alt-Ergo (lots 1 et 2) ;
+\item Dario Pinto : site web et dissémination (lot 5) ;
+\item Julien Blond : coordination du projet, rapports, clôture ;
+\item Khouloud Gara Ali, Pauline Lam : suivi administratif et financier.
+\end{itemize}
+
+La consommation budgétaire est conforme, voire légèrement supérieure au
+prévisionnel, les travaux liés à Alt-Ergo ayant largement été imputés sur le
+budget Décysif (lots 1 et 2).
+
+%=====================================================================
+\section{Bilan financier}
+
+\begin{tabularx}{\textwidth}{|l|r|}
+\hline
+Assiette des dépenses OCP & 820\,440~\texteuro \\
+\hline
+Aide (60\,\%) & 492\,264~\texteuro \\
+\hline
+Versement initial (reçu) & 295\,358~\texteuro \\
+\hline
+\textbf{Solde demandé à la clôture} & \textbf{196\,906~\texteuro} \\
+\hline
+\end{tabularx}
+
+Origine de l'aide : 50\,\% Bpifrance (État, Plan France 2030), 50\,\%
+Région Île-de-France. Type : subvention. Aucune avance remboursable.
+
+%=====================================================================
+\section{Résultats et valorisation}
+
+\begin{itemize}
+\item \textbf{Logiciels} : Alt-Ergo 2.6 (améliorations bitvecteurs, modèles,
+  contre-exemples) ; contributions à Creusot (spécifications, correctifs,
+  environnement Nix reproductible).
+\item \textbf{Dépôts publics} : \texttt{github.com/Decysif/livrables}
+  (livrables L1.1, L2.1, L3.1, L4.1, L4.4, rapport final) ; dépôts de
+  vérification \texttt{indexmap\_creusot}, \texttt{hashbrown\_creusot}.
+\item \textbf{Livrables} : L1.1 et L2.1 (bases de benchmarks, juillet 2024),
+  L3.1, L4.1, L4.4 (étude de cas Creusot/IndexMap, décembre 2026).
+\item \textbf{Dissémination} : site web du projet, blog, présentations en
+  journées/GT ; événement industriel non tenu (voir écart ci-dessus).
+\end{itemize}
+
+%=====================================================================
+\section{Écarts, difficultés et risques}
+
+\begin{itemize}
+\item Livrable L4.4 livré en décembre 2026 (6 semaines après la fin du
+  projet) ; sans impact sur la clôture (rapport déposé dans les délais).
+\item Événement de dissémination (lot 5) non réalisé avant la fin du projet
+  et non éligible (aucun avenant de prolongation) ; remplacé par le site web
+  et les publications.
+\item Absence du chef de file après la première année ; clôture menée
+  directement entre OCamlPro et Bpifrance (convention individuelle).
+\item Maturité insuffisante de Creusot pour un cas applicatif industriel
+  complet (code \emph{unsafe}, modèle mémoire, terminaison) : l'étude L4.4
+  s'est rabattue sur un sous-ensemble safe d'IndexMap — documenté dans le
+  livrable L4.4.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion et demande de solde}
+
+Le projet DéCySiF a permis à OCamlPro de contribuer significativement aux
+améliorations d'Alt-Ergo (lots 1--2) et de mener à bien une étude de cas
+industriel de vérification formelle de Rust avec Creusot (lot 4), avec un
+taux de preuve automatique de $\approx$ 95\,\% sur 2\,928 obligations. La
+dissémination a été assurée par le site web et les publications associées.
+
+OCamlPro demande le versement du solde de \textbf{196\,906~\texteuro}, à
+l'appui des justificatifs de dépenses joints au présent rapport.
+
+\end{document}
